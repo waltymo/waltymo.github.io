@@ -71,16 +71,17 @@
         <dt>问题</dt>
         <dd>比赛场景要求机器人在算力有限的板子上识别堆叠、遮挡状态下的工件。</dd>
         <dt>方法</dt>
-        <dd>Orbbec Astra 2 采集 0°–180° 多视角 RGB-D，覆盖不同光照与遮挡；
-            颜色分割初筛 + 人工修正的半自动标注构建数据。
-            识别管线由深度图生成掩膜、掩膜筛选、目标识别、OCR 与 embedding 检索串联而成。</dd>
+        <dd>用 YOLOE 与深度图像掩膜重叠过滤后的裁剪图获得待检图，再走以 PP-ShiTu 特征模型为核心的识别管线：
+            L2 归一化后用 FAISS HNSW32 做内积检索，取 top-5 过滤后按标签聚合分数取最高分；
+            同时用 OCR + Qwen3-Embedding 做文本识别。</dd>
         <dt>结果</dt>
         <dd>中国机器人大赛先进视觉赛道 3D 识别赛项国家级三等奖；
             识别任务上板端 mIoU 0.83，在 OrangePi AIpro (8T) 上稳定运行。</dd>
         <dt>我做了什么</dt>
-        <dd>数据采集与标注管线搭建、深度相机内参与 RGB-D 对齐调试、板端部署。</dd>
+        <dd>数据采集与标注管线搭建、深度相机内参与 RGB-D 对齐调试、板端部署；
+            将样本提取特征放入 HNSW32，测试确定识别阈值。</dd>
       </dl>
-      <p class="tags"><span>Python</span><span>3D Vision</span><span>Edge Deployment</span></p>
+      <p class="tags"><span>Python</span><span>PP-ShiTu</span><span>FAISS</span><span>Qwen3</span><span>Edge Deployment</span></p>
     </article>
 
     <article class="card">
