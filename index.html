@@ -12,18 +12,23 @@
 <main>
 
   <header class="hero">
-    <h1>吕小鱼 <span class="en">Lü Xiaoyu</span></h1>
-    <p class="tagline">不靠人工设计，让模型在学习中自己长出新结构。</p>
-    <p class="meta">南京邮电大学 · 人工智能 · 2024–2028</p>
-    <nav class="links">
-      <a href="mailto:b24051711@njupt.edu.cn">Email</a>
-      <span class="sep">·</span>
-      <a href="https://github.com/waltymo">GitHub</a>
-      <!-- CV：简历定稿后取消注释，把文件名换成实际 PDF
-      <span class="sep">·</span>
-      <a href="cv.pdf">CV (PDF)</a>
-      -->
-    </nav>
+    <div class="banner">
+      <div class="banner-inner">
+        <h1>吕小鱼 <span class="en">Lü Xiaoyu</span></h1>
+        <p class="tagline">不靠人工设计，让模型在学习中自己长出新结构。</p>
+        <p class="meta">南京邮电大学 · 人工智能 · 2024–2028</p>
+        <nav class="links">
+          <a href="mailto:b24051711@njupt.edu.cn">Email</a>
+          <span class="sep">·</span>
+          <a href="https://github.com/waltymo">GitHub</a>
+          <!-- CV：简历定稿后取消注释，把文件名换成实际 PDF
+          <span class="sep">·</span>
+          <a href="cv.pdf">CV (PDF)</a>
+          -->
+        </nav>
+      </div>
+      <div class="avatar"><span>照片</span></div>
+    </div>
   </header>
 
   <section id="research">
@@ -44,24 +49,34 @@
     </p>
   </section>
 
+  <section id="courses">
+    <h2>主修课程</h2>
+    <p>自然语言处理 · 算法设计与分析 · 模式识别</p>
+  </section>
+
   <section id="projects">
     <h2>项目</h2>
 
     <article class="card">
       <div class="card-head">
-        <h3>结构可塑性下的持续学习</h3>
-        <span class="year">计划中 · 2026.11 起</span>
+        <h3>基于 MindSpore 的 NLP 基础实验</h3>
+        <span class="year">2026 秋 · 课程实验</span>
       </div>
       <dl>
         <dt>问题</dt>
-        <dd>模型学新任务时该不该扩容、扩多少，目前完全由人拍定。人脑不是这样——它在学习中长出新连接。</dd>
-        <dt>计划</dt>
-        <dd>字符级语言模型先训 Shakespeare 再训金庸，测量旧语料上的 loss 上升（灾难性遗忘）；
-            再加入由容量不足信号触发的结构扩展，与固定结构 + EWC 基线对照。</dd>
-        <dt>状态</dt>
-        <dd>尚未开始训练。</dd>
+        <dd>课程要求在华为云 ModelArts 上不调库，用 MindSpore 手写三个经典模型的训练流程：
+            情感分类（LSTM、TextCNN）与序列标注（BiLSTM + CRF）。</dd>
+        <dt>方法</dt>
+        <dd>LSTM 基线为 Embedding 100 + 两层 LSTM 128 + Dropout，1 万条影评按 7:3 划分训 5 epoch；
+            TextCNN 用 3/4/5 三路卷积核；NER 手写 CRF 的 Score、Normalizer 与 Viterbi 解码。</dd>
+        <dt>结果</dt>
+        <dd>LSTM 验证准确率从 0.581 升到 0.916，训练与验证损失同向下降、无过拟合；
+            TextCNN 全量训练停在 ln2 不再下降，用七项对照实验排除数据、初始化、学习率、环境与结构的原因，
+            定位到训练过程本身；NER 输出的 BIO 序列与人工标注一致。</dd>
+        <dt>我做了什么</dt>
+        <dd>环境（Ascend NPU 报错后切 CPU）、数据清洗与词表构建、训练与评估、失败归因。</dd>
       </dl>
-      <p class="tags"><span>PyTorch</span><span>Continual Learning</span><span>Structural Plasticity</span></p>
+      <p class="tags"><span>MindSpore</span><span>ModelArts</span><span>LSTM</span><span>CRF</span></p>
     </article>
 
     <article class="card">
